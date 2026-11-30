@@ -11,6 +11,7 @@
 | The Linux distro for cool people!                          |
 +------------------------------------------------------------+
 ```
+### However, desptite the very catchy and original slogan that is "The Linux distro for cool people!" all versions up to v1.0 (number may change, I really hope that v2.0 will be independent) are just an installer for [Gentoo](https://www.gentoo.org/), which (like all the other things that I am frankensteining togather) is made by people way, WAY more talented than me, they have made a truly awesome and underrated distro! ([check it out!](https://www.gentoo.org/))
 
 ```text
 500]]]]0000]]0]W*+"  "+*d00]]]0000]]]]0]
@@ -40,9 +41,11 @@ f+}}}}}}}}}}L+?WNNNNNNW7"  _L}}}}}}Ll/:L
 ss*L\=":+lLLl:'+llLLll+!_` '!::!-!s$$$$g
 SNNNNNNSsc+!_=?NNNNNNNNNNN$\_`-+?NNNNNNB
 ```
+(Customary Tux, because why not!)
 
 <img width="1180" height="918" alt="image" src="https://github.com/user-attachments/assets/a7675dcd-6168-4034-ae46-7e7797b6eb96" />
 
+PS: Anything with a "*" next to it in this readme is a if-you-know-you-know joke, don't worry over my stupid sense of humor, half of then don't make any sense/are not funny
 
 ### Artemis-Linux
 
@@ -52,7 +55,7 @@ I, whilst only being 14 have a decent amount of linux experience especially with
 
 I have a lot of ambitions for this project and I will list them here, bear in mind this is by no means a solid project plan or roadmap so take it with a heavy pinch of salt:
 
-* I do eventually want to make Artemis independant from Gentoo, which means that I have more control on various core parts of the system!
+* I do eventually want to make Artemis independent from Gentoo, which means that I have more control on various core parts of the system!
 
 * Once I have v1.0 finished and usable I want to start developing my own package manager that utilises Gentoo's ebuild repositories such that once Artemis goes online it already has a solid collection of mantained packages
 
@@ -72,7 +75,7 @@ I may not achieve all of these but I will hope to do as many as possible!
 
 ## How to get started!
 
-#### Ensure that you have basic GNU/Linux utilities installed such as `sfdisk`, `uuidgen`, and `gpg` as the program will not run without them
+#### Ensure that you have basic (may I interject for a moment)* GNU/Linux utilities installed such as `sfdisk`, `uuidgen`, and `gpg` as the program will not run without them
 
 You test this by running it on a Linux system that has the correct and populated locale and timezone directories (such as the system I'm using, Manjaro) I know that this is far from ideal but I plan on making a more user-friendly experience soon! **This may not work in containerised services like docker, however it should work on a VM if you ensure that you pass through the block device that you are using**
 

@@ -16,12 +16,12 @@ for arg in "$@"; do
 		echo -e "\033[0;31mYou have chosen to bypass the check that there are no mountpoints on the install media, if there are artemisinstaller may cause errors in your system\033[0m"
 		bypass_mount_check_flag=1 
 	elif [ "$arg" == "--pretend" ]; then
-		echo -e "You have chosen to do a pretend install, this will not actually install anything onto the selected disk but with this you can play around with the preferences risk-free, this will also skip the root check so you may run this not as superuser" 
+		echo -e "\033[0;31mYou have chosen to do a pretend install, this will not actually install anything onto the selected disk but with this you can play around with the preferences risk-free, this will also skip the root check so you may run this not as superuser\033[0m" 
 		pretend_flag=1
 		no_use_root_flag=1
 		bypass_mount_check_flag=1
 	else
-		echo "The argument \"$arg\" is not recognised!"
+		echo -e "\033[0;31mThe argument \"$arg\" is not recognised!\033[0m"
 		exit 1
 	fi
 done
@@ -86,8 +86,10 @@ if [ -f /tmp/artemisinstaller.conf ]; then
 	comp_kernel=${conf_file_arr[8]}
 	last_line_check=${conf_file_arr[9]}
 
-
-
+	if [ -f "$install_media" ]; then
+		printf "\033[0;31m%s does not exist you may struggle trying to install an OS to something that doesn't exist :)\n\033[0m"
+		exit 1
+	fi
 
 	if [[ "$last_line_check" == "#CREATED WITH ARTEMISINSTALL" && "${#conf_file_arr[@]}" -eq "10" ]]; then
 		while
@@ -335,7 +337,7 @@ if [[ "$skip" == "0" ]]; then
 	fi	
 fi
 
-printf "\n\n\e[0;32mYou are going to install gentoo to %s\nYour timezone is %s\nYour locale is set to %s\nYour username is %s\n\n" "$install_media" "${tz_path#/usr/share/zoneinfo/}" "$selected_locale" "$username"
+printf "\n\n\e[0;32mYou are going to install gentoo to %s\nYour timezone is %s\nYour locale is set to %s\nYour username is %s\n\n\033[0m" "$install_media" "${tz_path#/usr/share/zoneinfo/}" "$selected_locale" "$username"
 
 printf "Are you sure you want to erase data and install Gentoo onto %s? (Y/n):" "$install_media"
 read disk_check
@@ -371,7 +373,7 @@ $rootpass
 $userpass
 EOF
 
-if [ ! "$pretend_flag" -eq 1 ]
+if [ ! "$pretend_flag" -eq 1 ]; then
 	artemisinstaller /tmp/artemisinstaller.conf "$pass_dir"
 fi
 

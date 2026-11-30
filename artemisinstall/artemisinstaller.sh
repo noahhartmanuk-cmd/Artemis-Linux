@@ -1,5 +1,9 @@
 #!/bin/bash
 
+if [ ! -f "$1" ]; then
+	exit
+fi
+
 #Passes through arguments such that the same installer can be used with different frontends
 
 conf_file=$1
@@ -10,7 +14,7 @@ if ! [ "$?" -eq 0 ]; then
 	exit 1
 fi
 
-mapfile -t passes < <(cat "/tmp/$2")
+mapfile -t passes < <(cat "/tmp/$2") #This alows the password management to be a little more secure it is not perfect though because I 
 
 rm "/tmp/$2"
 
@@ -85,7 +89,7 @@ if [ "$is_part" -eq 1 ]; then
 		"start= $((part_start + (efi_part_size_bytes / 512))), size= $((part_size / 512 - (efi_part_size_bytes / 512))), type= 0fc63daf-8483-4772-8e79-3d69d8477de4, uuid= $root_uuid, name=\"Gentoo/Artemis root partition\""
 	)
 	
-	if ! (for line in "${new_part_table[@]}"; do
+	if ! for line in "${new_part_table[@]}"; do
 		printf "%s\n" "$line" 
 	done) | sfdisk --no-reread "$disk"
 	then
@@ -191,7 +195,7 @@ mount --make-rslave /mnt/Artemis/dev
 mount --bind /run /mnt/Artemis/run
 mount --make-slave /mnt/Artemis/run 
 
-cat <<EOF > /mnt/Artemis/etc/make.conf
+cat <<EOF > /mnt/Artemis/etc/portage/make.conf
 ACCEPT_LICENSE="*"
 EOF
 
@@ -199,11 +203,9 @@ clean_locale=${locale%% *}
 echo "$comp_kernel"
 
 #The next line is comneted because it has not been finished yet :)
-chroot /mnt/Artemis /bin/bash -c "chmod +x /usr/local/bin/chrooted_setup && chrooted_setup $tz_path $clean_locale $comp_kernel" #Making file execuatable then using && to only attempt to run it if that works
 
-cat <<EOF >> /mnt/Artemis/etc/portage/make.conf
-USE="-systemd -grub -X -gnome -kde -plasma systemd-boot dist-kernel bluetooth pulseaudio wayland wifi usb networkmanager $offensive"
-EOF
+# chroot /mnt/Artemis /bin/bash -c "chmod +x /usr/local/bin/chrooted_setup && chrooted_setup $tz_path $clean_locale $comp_kernel" #Making file execuatable then using && to only attempt to run it if that works
+
 
 cat <<EOF >> /mnt/Artemis/etc/hosts
 127.0.0.1     $hostname.homenetwork $hostname localhost
@@ -227,4 +229,4 @@ EOF
 echo $hostname > /mnt/Artemis/etc/hostname
 
 #If the bellow is commented out this is me being very silly because I must have not tidied up after debugging
-# umount -R /mnt/Artemis
+umount -R /mnt/Artemis
